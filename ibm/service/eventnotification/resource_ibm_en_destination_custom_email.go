@@ -166,6 +166,12 @@ func ResourceIBMEnCustomEmailDestination() *schema.Resource {
 				Computed:    true,
 				Description: "Internal attribute tracking whether the destination was configured with domain or domain_id.",
 			},
+			"pool_id": {
+				Type:        schema.TypeString,
+				Optional:    true,
+				Computed:    true,
+				Description: "ID of the IP pool assigned to the destination. Applicable to custom domain email destinations.",
+			},
 		},
 	}
 }
@@ -234,6 +240,20 @@ func resourceIBMEnCustomEmailDestinationCreate(context context.Context, d *schem
 	}
 
 	d.SetId(fmt.Sprintf("%s/%s", *options.InstanceID, *result.ID))
+
+	if poolIDVal, ok := d.GetOk("pool_id"); ok && poolIDVal.(string) != "" {
+		updateOptions := &en.UpdateDestinationOptions{}
+		updateOptions.SetInstanceID(*options.InstanceID)
+		updateOptions.SetID(*result.ID)
+		updateOptions.SetPoolID(poolIDVal.(string))
+		_, response, err := enClient.UpdateDestinationWithContext(context, updateOptions)
+		if err != nil {
+			log.Printf("[DEBUG] UpdateDestinationWithContext for pool_id failed. Response: %v", response)
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("UpdateDestinationWithContext for pool_id failed: %s", err.Error()), "ibm_en_destination_custom_email", "create")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+	}
 
 	return resourceIBMEnCustomEmailDestinationRead(context, d, meta)
 }
@@ -335,6 +355,12 @@ func resourceIBMEnCustomEmailDestinationRead(context context.Context, d *schema.
 		return diag.FromErr(fmt.Errorf("[ERROR] Error setting subscription_names: %s", err))
 	}
 
+	if result.PoolID != nil {
+		if err = d.Set("pool_id", result.PoolID); err != nil {
+			return diag.FromErr(fmt.Errorf("[ERROR] Error setting pool_id: %s", err))
+		}
+	}
+
 	return nil
 }
 
@@ -427,6 +453,11 @@ func resourceIBMEnCustomEmailDestinationUpdate(context context.Context, d *schem
 	if d.HasChange("collect_failed_events") {
 		newCollect := d.Get("collect_failed_events").(bool)
 		updateDestinationOptions.SetCollectFailedEvents(newCollect)
+		hasChange = true
+	}
+	if d.HasChange("pool_id") {
+		newPoolID := d.Get("pool_id").(string)
+		updateDestinationOptions.SetPoolID(newPoolID)
 		hasChange = true
 	}
 	// Config can only be patched for sandbox destinations. The EN API rejects any

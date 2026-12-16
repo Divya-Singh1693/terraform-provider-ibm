@@ -122,6 +122,11 @@ func DataSourceIBMEnSMTPConfiguration() *schema.Resource {
 				Computed:    true,
 				Description: "Created time.",
 			},
+			"pool_id": &schema.Schema{
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "ID of the IP pool assigned to the SMTP configuration.",
+			},
 		},
 	}
 }
@@ -180,6 +185,13 @@ func dataSourceIBMEnSMTPConfigurationRead(context context.Context, d *schema.Res
 	if err = d.Set("updated_at", flex.DateTimeToString(smtpConfiguration.UpdatedAt)); err != nil {
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting name: %s", err), "(Data) ibm_en_slack_template", "read")
 		return tfErr.GetDiag()
+	}
+
+	if smtpConfiguration.PoolID != nil {
+		if err = d.Set("pool_id", smtpConfiguration.PoolID); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting pool_id: %s", err), "(Data) ibm_en_smtp_configuration", "read")
+			return tfErr.GetDiag()
+		}
 	}
 
 	return nil

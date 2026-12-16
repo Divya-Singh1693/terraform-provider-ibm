@@ -50,6 +50,7 @@ You can specify the following arguments for this resource.
   * Constraints: The maximum length is `256` characters. The minimum length is `10` characters. The value must match regular expression `/[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]/`.
 * `name` - (Required, String) SMTP name.
   * Constraints: The maximum length is `250` characters. The minimum length is `1` character. The value must match regular expression `/[a-zA-Z 0-9-_\/.?:'";,+=!#@$%^&*() ]*/`.
+* `pool_id` - (Optional, String) ID of the IP pool to assign to the SMTP configuration.
 * `verification_type` - (Optional, String) The verification_type qualified values are spf/dkim/en_authorization. This is only the update parameter.
 
 ## Attribute Reference
@@ -81,6 +82,7 @@ Nested schema for **config**:
 		  * Constraints: The maximum length is `255` characters. The minimum length is `1` character. The value must match regular expression `/.*/`.
 * `en_smtp_configuration_id` - (String) SMTP ID.
   * Constraints: The maximum length is `100` characters. The minimum length is `32` characters. The value must match regular expression `/[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}/`.
+* `pool_id` - (String) ID of the IP pool assigned to the SMTP configuration.
 * `updated_at` - (String) Created time.
 
 

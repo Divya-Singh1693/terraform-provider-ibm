@@ -186,6 +186,8 @@ Review the argument reference that you can specify for your resource.
     - Sandbox destinations: Domain can be updated at any time
     - Production destinations: Domain is immutable after creation. Any change to `config` returns an error
 
+- `pool_id` - (Optional, String) ID of the IP pool assigned to the destination. Applicable to custom domain email destinations.
+
 - `config` - (Optional, List) Payload describing a destination configuration.
 
   Nested scheme for **config**:
@@ -219,6 +221,7 @@ In addition to all argument references listed, you can access the following attr
 
 - `id` - (String) The unique identifier of the `custom_domain_en_destination`.
 - `destination_id` - (String) The unique identifier of the created destination.
+- `pool_id` - (String) ID of the IP pool assigned to the destination.
 - `subscription_count` - (Integer) Number of subscriptions.
   - Constraints: The minimum value is `0`.
 - `subscription_names` - (List) List of subscriptions.

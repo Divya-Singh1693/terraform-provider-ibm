@@ -1090,6 +1090,8 @@ func Provider() *schema.Provider {
 			"ibm_en_metrics_reports":                eventnotification.DataSourceIBMEnMetricsReports(),
 			"ibm_en_domain":                         eventnotification.DataSourceIBMEnDomain(),
 			"ibm_en_domains":                        eventnotification.DataSourceIBMEnDomains(),
+			"ibm_en_dedicated_ips":                  eventnotification.DataSourceIBMEnDedicatedIps(),
+			"ibm_en_dedicated_ip_pools":             eventnotification.DataSourceIBMEnDedicatedIPPools(),
 
 			// Added for Toolchain
 			"ibm_cd_toolchain":                         cdtoolchain.DataSourceIBMCdToolchain(),
@@ -1851,6 +1853,8 @@ func Provider() *schema.Provider {
 			"ibm_en_subscription_app_configuration": eventnotification.ResourceIBMEnAppConfigurationSubscription(),
 			"ibm_en_app_configuration_template":     eventnotification.ResourceIBMEnAppConfigurationTemplate(),
 			"ibm_en_domain":                         eventnotification.ResourceIBMEnDomain(),
+			"ibm_en_dedicated_ip":                   eventnotification.ResourceIBMEnDedicatedIP(),
+			"ibm_en_dedicated_ip_pool":              eventnotification.ResourceIBMEnDedicatedIPPool(),
 
 			// Added for Toolchain
 			"ibm_cd_toolchain":                         cdtoolchain.ResourceIBMCdToolchain(),
@@ -2445,6 +2449,8 @@ func Validator() validate.ValidatorDict {
 				"ibm_en_smtp_configuration":       eventnotification.ResourceIBMEnSMTPConfigurationValidator(),
 				"ibm_en_smtp_user":                eventnotification.ResourceIBMEnSMTPUserValidator(),
 				"ibm_en_destination_custom_email": eventnotification.ResourceIBMEnEmailDestinationValidator(),
+				"ibm_en_dedicated_ip":             eventnotification.ResourceIBMEnDedicatedIPValidator(),
+				"ibm_en_dedicated_ip_pool":        eventnotification.ResourceIBMEnDedicatedIPPoolValidator(),
 
 				// Added for VMware as a Service
 				"ibm_vmaas_vdc":                        vmware.ResourceIbmVmaasVdcValidator(),

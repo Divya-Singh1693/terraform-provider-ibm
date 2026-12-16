@@ -42,6 +42,8 @@ In addition to all argument references listed, you can access the following attr
 
   - `domain` - (String) Domain Name.
 
-  - `updated_at` - (Stringr) Created time.
+  - `pool_id` - (String) ID of the IP pool assigned to the SMTP configuration.
+
+  - `updated_at` - (String) Created time.
 
 - `total_count` - (Integer) Total number of SMTP configurations.

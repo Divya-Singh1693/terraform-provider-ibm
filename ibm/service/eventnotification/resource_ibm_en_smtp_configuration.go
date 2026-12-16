@@ -150,6 +150,12 @@ func ResourceIBMEnSMTPConfiguration() *schema.Resource {
 				Computed:    true,
 				Description: "SMTP ID.",
 			},
+			"pool_id": &schema.Schema{
+				Type:        schema.TypeString,
+				Optional:    true,
+				Computed:    true,
+				Description: "ID of the IP pool to assign to the SMTP configuration.",
+			},
 		},
 	}
 }
@@ -239,6 +245,19 @@ func resourceIBMEnSMTPConfigurationCreate(context context.Context, d *schema.Res
 
 	d.SetId(fmt.Sprintf("%s/%s", *createSMTPConfigurationOptions.InstanceID, *smtpCreateResponse.ID))
 
+	if poolIDVal, ok := d.GetOk("pool_id"); ok && poolIDVal.(string) != "" {
+		updateOptions := &en.UpdateSMTPConfigurationOptions{}
+		updateOptions.SetInstanceID(*createSMTPConfigurationOptions.InstanceID)
+		updateOptions.SetID(*smtpCreateResponse.ID)
+		updateOptions.SetPoolID(poolIDVal.(string))
+		_, _, err = eventNotificationsClient.UpdateSMTPConfigurationWithContext(context, updateOptions)
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("UpdateSMTPConfigurationWithContext for pool_id failed: %s", err.Error()), "ibm_en_smtp_configuration", "create")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+	}
+
 	return resourceIBMEnSMTPConfigurationRead(context, d, meta)
 }
 
@@ -298,6 +317,11 @@ func resourceIBMEnSMTPConfigurationRead(context context.Context, d *schema.Resou
 	if err = d.Set("en_smtp_configuration_id", smtpConfiguration.ID); err != nil {
 		return diag.FromErr(fmt.Errorf("Error setting en_smtp_configuration_id: %s", err))
 	}
+	if !core.IsNil(smtpConfiguration.PoolID) {
+		if err = d.Set("pool_id", smtpConfiguration.PoolID); err != nil {
+			return diag.FromErr(fmt.Errorf("Error setting pool_id: %s", err))
+		}
+	}
 
 	return nil
 }
@@ -337,6 +361,10 @@ func resourceIBMEnSMTPConfigurationUpdate(context context.Context, d *schema.Res
 	}
 	if d.HasChange("description") {
 		updateSMTPConfigurationOptions.SetDescription(d.Get("description").(string))
+		hasChange = true
+	}
+	if d.HasChange("pool_id") {
+		updateSMTPConfigurationOptions.SetPoolID(d.Get("pool_id").(string))
 		hasChange = true
 	}
 	if d.HasChange("verification_type") {

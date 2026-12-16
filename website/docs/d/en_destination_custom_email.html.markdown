@@ -73,4 +73,6 @@ In addition to all argument references listed, you can access the following attr
 
   - `domain_id` - (String) Domain ID from the Domains API (see `ibm_en_domain`). Set when the destination is configured with a domain ID.
 
+- `pool_id` - (String) ID of the IP pool assigned to the destination.
+
 - `updated_at` - (String) Last updated time.

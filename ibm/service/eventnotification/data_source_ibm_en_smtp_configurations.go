@@ -67,6 +67,11 @@ func DataSourceIBMEnSMTPCOnfigurations() *schema.Resource {
 							Computed:    true,
 							Description: "Updated at.",
 						},
+						"pool_id": {
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "ID of the IP pool assigned to the SMTP configuration.",
+						},
 					},
 				},
 			},
@@ -164,6 +169,9 @@ func enSMTPConfigurationListToMap(smtpconfigItem en.SMTPConfiguration) (smtpconf
 	}
 	if smtpconfigItem.UpdatedAt != nil {
 		smtpconfiguration["updated_at"] = flex.DateTimeToString(smtpconfigItem.UpdatedAt)
+	}
+	if smtpconfigItem.PoolID != nil {
+		smtpconfiguration["pool_id"] = smtpconfigItem.PoolID
 	}
 
 	return smtpconfiguration

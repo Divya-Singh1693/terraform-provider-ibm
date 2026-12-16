@@ -65,5 +65,7 @@ Nested schema for **config**:
 * `name` - (String) SMTP name.
   * Constraints: The maximum length is `250` characters. The minimum length is `1` character. The value must match regular expression `/[a-zA-Z 0-9-_\/.?:'";,+=!#@$%^&*() ]*/`.
 
+* `pool_id` - (String) ID of the IP pool assigned to the SMTP configuration.
+
 * `updated_at` - (String) Created time.
 

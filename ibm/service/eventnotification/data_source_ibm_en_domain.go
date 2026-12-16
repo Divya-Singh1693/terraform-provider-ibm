@@ -89,6 +89,64 @@ func DataSourceIBMEnDomain() *schema.Resource {
 				Computed:    true,
 				Description: "SPF verification status.",
 			},
+			"cname_dkim_config": {
+				Type:        schema.TypeList,
+				Computed:    true,
+				Description: "DNS TXT record configuration for CNAME DKIM domain verification.",
+				Elem: &schema.Resource{
+					Schema: map[string]*schema.Schema{
+						"txt_name": {
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "TXT record name.",
+						},
+						"txt_value": {
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "TXT record value.",
+						},
+					},
+				},
+			},
+			"cname_dkim_verification": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "CNAME DKIM verification status.",
+			},
+			"cname_spf_config": {
+				Type:        schema.TypeList,
+				Computed:    true,
+				Description: "DNS TXT record configuration for CNAME SPF domain verification.",
+				Elem: &schema.Resource{
+					Schema: map[string]*schema.Schema{
+						"txt_name": {
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "TXT record name.",
+						},
+						"txt_value": {
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "TXT record value.",
+						},
+					},
+				},
+			},
+			"cname_spf_verification": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "CNAME SPF verification status.",
+			},
+			"return_path": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "Return path of the Domain.",
+			},
+			"pool_id": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "ID of the IP pool assigned to the Domain.",
+			},
 			"en_auth_verification": {
 				Type:        schema.TypeBool,
 				Computed:    true,
@@ -164,6 +222,48 @@ func dataSourceIBMEnDomainRead(context context.Context, d *schema.ResourceData, 
 	if err = d.Set("spf_verification", result.SpfVerification); err != nil {
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting spf_verification: %s", err), "(Data) ibm_en_domain", "read")
 		return tfErr.GetDiag()
+	}
+
+	if result.CnameDkimConfig != nil {
+		if err = d.Set("cname_dkim_config", enFlattenDomainConfig(result.CnameDkimConfig)); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting cname_dkim_config: %s", err), "(Data) ibm_en_domain", "read")
+			return tfErr.GetDiag()
+		}
+	}
+
+	if result.CnameDkimVerification != nil {
+		if err = d.Set("cname_dkim_verification", result.CnameDkimVerification); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting cname_dkim_verification: %s", err), "(Data) ibm_en_domain", "read")
+			return tfErr.GetDiag()
+		}
+	}
+
+	if result.CnameSpfConfig != nil {
+		if err = d.Set("cname_spf_config", enFlattenDomainConfig(result.CnameSpfConfig)); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting cname_spf_config: %s", err), "(Data) ibm_en_domain", "read")
+			return tfErr.GetDiag()
+		}
+	}
+
+	if result.CnameSpfVerification != nil {
+		if err = d.Set("cname_spf_verification", result.CnameSpfVerification); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting cname_spf_verification: %s", err), "(Data) ibm_en_domain", "read")
+			return tfErr.GetDiag()
+		}
+	}
+
+	if result.ReturnPath != nil {
+		if err = d.Set("return_path", result.ReturnPath); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting return_path: %s", err), "(Data) ibm_en_domain", "read")
+			return tfErr.GetDiag()
+		}
+	}
+
+	if result.PoolID != nil {
+		if err = d.Set("pool_id", result.PoolID); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting pool_id: %s", err), "(Data) ibm_en_domain", "read")
+			return tfErr.GetDiag()
+		}
 	}
 
 	if err = d.Set("en_auth_verification", result.EnAuthVerification); err != nil {

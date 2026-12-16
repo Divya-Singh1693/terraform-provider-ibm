@@ -49,6 +49,8 @@ Review the argument reference that you can specify for your resource.
 
 - `description` - (Optional, String) Description of the domain.
 
+- `pool_id` - (Optional, String) ID of the IP pool assigned to the domain.
+
 - `domain_verification` - (Optional, Boolean) Set to `true` to check the domain verification status. Default value is `false`.
 
 ## Attribute reference
@@ -67,6 +69,18 @@ In addition to all argument references listed, you can access the following attr
   - `txt_name` - (String) TXT record name.
   - `txt_value` - (String) TXT record value.
 - `spf_verification` - (String) SPF verification status.
+- `cname_dkim_config` - (List) DNS TXT record configuration for CNAME DKIM domain verification.
+  Nested schema for **cname_dkim_config**:
+  - `txt_name` - (String) TXT record name.
+  - `txt_value` - (String) TXT record value.
+- `cname_dkim_verification` - (String) CNAME DKIM verification status.
+- `cname_spf_config` - (List) DNS TXT record configuration for CNAME SPF domain verification.
+  Nested schema for **cname_spf_config**:
+  - `txt_name` - (String) TXT record name.
+  - `txt_value` - (String) TXT record value.
+- `cname_spf_verification` - (String) CNAME SPF verification status.
+- `return_path` - (String) Return path of the domain.
+- `pool_id` - (String) ID of the IP pool assigned to the domain.
 - `en_auth_verification` - (Boolean) Whether the Event Notifications authentication verification is complete.
 - `created_at` - (String) Created time.
 - `updated_at` - (String) Last updated time.

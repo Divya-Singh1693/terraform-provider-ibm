@@ -247,6 +247,8 @@ replace github.com/hashicorp/vault/api/auth/approle => github.com/hashicorp/vaul
 
 replace github.com/softlayer/softlayer-go v1.0.3 => github.com/IBM-Cloud/softlayer-go v1.0.5-tf
 
+replace github.com/IBM/event-notifications-go-admin-sdk v0.26.0 => /Users/divyasingh/Desktop/Terraform-Code/event-notifications-go-admin-sdk
+
 exclude (
 	github.com/kubernetes-incubator/external-storage v0.0.0-00010101000000-000000000000
 	github.com/kubernetes-incubator/external-storage v0.20.4-openstorage-rc2

@@ -144,6 +144,11 @@ func DataSourceIBMEnCustomEmailDestination() *schema.Resource {
 					Type: schema.TypeString,
 				},
 			},
+			"pool_id": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "ID of the IP pool assigned to the destination. Returned for custom domain email destinations.",
+			},
 		},
 	}
 }
@@ -216,6 +221,13 @@ func dataSourceIBMEnCustomEmailDestinationRead(context context.Context, d *schem
 	if err = d.Set("subscription_count", flex.IntValue(result.SubscriptionCount)); err != nil {
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting subscription_count: %s", err), "(Data) ibm_en_destination_custom_email", "read")
 		return tfErr.GetDiag()
+	}
+
+	if result.PoolID != nil {
+		if err = d.Set("pool_id", result.PoolID); err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting pool_id: %s", err), "(Data) ibm_en_destination_custom_email", "read")
+			return tfErr.GetDiag()
+		}
 	}
 
 	return nil
